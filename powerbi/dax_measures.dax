@@ -1,0 +1,32 @@
+// Catman Beverages · Brand 6 — 26 Core DAX Measures
+Venta Valor = SUM(Fact_Ventas[VENTAS_VALOR])
+Venta Unidades = SUM(Fact_Ventas[VENTAS_UNIDADES])
+Precio Promedio = DIVIDE([Venta Valor], [Venta Unidades], BLANK())
+
+Venta Valor LY = CALCULATE([Venta Valor], SAMEPERIODLASTYEAR(Dim_Calendario[Date]))
+Venta Unidades LY = CALCULATE([Venta Unidades], SAMEPERIODLASTYEAR(Dim_Calendario[Date]))
+Precio Promedio LY = DIVIDE([Venta Valor LY], [Venta Unidades LY], BLANK())
+
+Crecimiento Valor % = DIVIDE([Venta Valor] - [Venta Valor LY], [Venta Valor LY], BLANK())
+Crecimiento Unidades % = DIVIDE([Venta Unidades] - [Venta Unidades LY], [Venta Unidades LY], BLANK())
+Var Precio % = DIVIDE([Precio Promedio] - [Precio Promedio LY], [Precio Promedio LY], BLANK())
+
+Venta Valor Categoria = CALCULATE([Venta Valor], ALL(Fact_Ventas[MARCA]))
+Venta Unidades Categoria = CALCULATE([Venta Unidades], ALL(Fact_Ventas[MARCA]))
+Share Valor % = DIVIDE([Venta Valor], [Venta Valor Categoria], 0)
+Share Unidades % = DIVIDE([Venta Unidades], [Venta Unidades Categoria], 0)
+Share Valor LY % = CALCULATE([Share Valor %], SAMEPERIODLASTYEAR(Dim_Calendario[Date]))
+Var Share Valor pp = ([Share Valor %] - [Share Valor LY %]) * 100
+Share Unidades LY % = CALCULATE([Share Unidades %], SAMEPERIODLASTYEAR(Dim_Calendario[Date]))
+Var Share Unidades pp = ([Share Unidades %] - [Share Unidades LY %]) * 100
+
+Venta Valor Total LY = CALCULATE([Venta Valor LY], ALLSELECTED(Fact_Ventas))
+Contribucion Crecimiento Valor pp = DIVIDE([Venta Valor] - [Venta Valor LY], [Venta Valor Total LY], BLANK()) * 100
+Venta Unidades Total LY = CALCULATE([Venta Unidades LY], ALLSELECTED(Fact_Ventas))
+Contribucion Crecimiento Unidades pp = DIVIDE([Venta Unidades] - [Venta Unidades LY], [Venta Unidades Total LY], BLANK()) * 100
+
+Venta Valor M6 = CALCULATE([Venta Valor], Fact_Ventas[MARCA] = "6")
+Venta Unidades M6 = CALCULATE([Venta Unidades], Fact_Ventas[MARCA] = "6")
+Share Valor M6 % = DIVIDE([Venta Valor M6], [Venta Valor], 0)
+Share Unidades M6 % = DIVIDE([Venta Unidades M6], [Venta Unidades], 0)
+Precio Promedio M6 = DIVIDE([Venta Valor M6], [Venta Unidades M6], BLANK())
